@@ -1,3 +1,14 @@
+# Overview
+The entire Java API class is located in the package `in.derros.jni` and class `UDPStreamer`. The API provides a general interface to stream, store, and display video frames. LZ4 as well as JPEG compressions are enabled by default in UDPStreamer, providing better speed for network transportation. The streamer comprises of two parts:
+ - The **Client**: The client is connected to a camera. The client grabs frames from a camera and sends them to the server for display. The client can also return a frame to Java for manipulation or store the frame to a specified location on disk. The client can also send a custom frame.
+ - The **Server**: The server accepts the frames sent by the client. The server reconstructs the frames, decompresses them, and can either display them, return them to Java for processing, or store them to disk.
+
+The general idea behind designing the Java interface is to use as much C++ as possible to reduce performance overheads; as you can see, very little work is done through Java and most of the work is done by C++ methods through the Native Interface.
+
+It is notable here that the server displays the images through a native JNI method calling OpenCV's `highgui` instead of using JavaFX or Swing. Therefore, the speed is faster and no transformation into BufferedImage or other Java-style image classes is needed.
+
+# Documentation
+
 ## Available Constructors
 
 ### Default constructor
