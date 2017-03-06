@@ -32,7 +32,7 @@ The short value after the full library path specifies which port the server is t
 ```
     public UDPStreamer(String lp, short portOfThisServer)
 ```
-### Constructors using `System.load()` instead of `System.loadLibrary()`
+### Constructors using `System.loadLibrary()` instead of `System.load()`
 By utilizing these constructors, you can simply use the relative name, e.g. `libUDPStreamer` instead of a full path. However you'll need to run Java by specifying a path to the .so file, e.g. `java -D/home/somebody/somelib`. Java automatically searches the library to find matches. To use these constructor, you simply have to pass in one extra boolean value (doesn't matter whether it's `true` or `false`).
 #### Default
 ```
